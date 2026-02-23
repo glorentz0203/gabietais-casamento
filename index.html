@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabi & Tais</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --verde-suave: #6F8F7C;
+  --verde-escuro: #5E7D6C;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #444;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  border: 3px solid var(--verde-suave);
+  pointer-events: none;
+}
+
+.monograma {
+  position: absolute;
+  top: 40px;
+  left: 60px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: var(--verde-escuro);
+}
+
+.container {
+  max-width: 750px;
+  padding: 100px 30px;
+  text-align: center;
+}
+
+.titulo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  color: var(--verde-escuro);
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: 400;
+  margin-bottom: 15px;
+  color: var(--verde-escuro);
+}
+
+.frase {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto 35px auto;
+  line-height: 1.7;
+}
+
+.data {
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+#countdown {
+  font-size: 18px;
+  margin: 20px 0 35px 0;
+  color: var(--verde-escuro);
+}
+
+.botao {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 40px;
+  background-color: var(--verde-suave);
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  font-style: normal;
+}
+
+.botao:hover {
+  background-color: var(--verde-escuro);
+}
+
+.section {
+  margin-top: 60px;
+}
+
+.section h2 {
+  font-weight: 400;
+  margin-bottom: 15px;
+  color: var(--verde-escuro);
+}
+
+.local-texto {
+  font-weight: bold;
+}
+
+.lista-info {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-info li {
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.lista-info li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--verde-escuro);
+  font-size: 18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="monograma">GT</div>
+
+<div class="container">
+
+<div class="titulo">Convite de Casamento</div>
+
+<h1>Gabi & Tais</h1>
+
+<p class="frase">
+O amor nos uniu, e com alegria no coração queremos compartilhar este momento especial.
+Você está sendo convidado(a) para estar presente conosco na data em que celebraremos
+o início de uma nova etapa de nossas vidas.
+</p>
+
+<div class="data">
+18 de Abril de 2026<br>
+às 11h
+</div>
+
+<div id="countdown"></div>
+
+<a href="LINK_DO_SEU_FORMULARIO_AQUI" target="_blank" class="botao">
+Confirmar Presença
+</a>
+
+<div class="section">
+<h2>Local</h2>
+<p class="local-texto">
+Recanto São Jorge<br>
+Est. Jose Waldemar Mazzer (km 3 - estrada de Pilar do Sul para Tapiraí)
+</p>
+</div>
+
+<div class="section">
+<h2>Informações Importantes:</h2>
+
+<ul class="lista-info">
+  <li>Trajes leves e claros, de preferência</li>
+  <li>Kit churrasco e a sua bebida preferida</li>
+  <li>Permitido trazer trajes de banho</li>
+</ul>
+
+</div>
+
+</div>
+
+<script>
+const casamento = new Date("April 18, 2026 11:00:00").getTime();
+
+const x = setInterval(function() {
+  const agora = new Date().getTime();
+  const distancia = casamento - agora;
+
+  const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+  const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+  dias + " dias • " + horas + "h • "
+  + minutos + "m • " + segundos + "s";
+
+  if (distancia < 0) {
+    clearInterval(x);
+    document.getElementById("countdown").innerHTML = "O grande dia chegou!";
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
